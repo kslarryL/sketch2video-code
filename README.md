@@ -30,6 +30,9 @@ This will print a readable summary to the terminal and save a structured JSON fi
 sketch2video-code/
 ├─ comfy_workflows/
 ├─ scripts/
+├─ data
+├─ configs
+|  ├─ inputs/
 ├─ src/
 │  ├─ configs/
 │  ├─ conditioning/
