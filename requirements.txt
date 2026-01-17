@@ -1,0 +1,15 @@
+# Minimal utilities for workflow inspection + future pipeline code
+pydantic>=2.7
+PyYAML>=6.0
+tqdm>=4.66
+pillow>=10.0
+opencv-python>=4.8
+numpy>=1.24
+imageio
+imageio-ffmpeg
+
+# Optional (future): deep learning stack (add when you start implementing inference)
+# torch
+# diffusers
+# transformers
+# accelerate

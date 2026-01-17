@@ -1,0 +1,34 @@
+project:
+  name: sketch2video
+  experiment_id: exp001
+
+inputs:
+  sketch_dir: "data/sketch_frames"   # TODO: set
+  keyframes_dir: "data/keyframes"     # TODO: set
+  prompt_file: "data/prompt.txt"      # TODO: set
+
+wan_vace:
+  model:
+    unet: "wan2.1_vace_1.3B_fp16.safetensors"
+    text_encoder: "umt5_xxl_fp8_e4m3fn.safetensors"
+    vae: "wan_2.1_vae.safetensors"
+    lora:
+      path: "Wan21_CausVid_bidirect2_torch2.6.safetensors"
+      strength: 0.3
+
+  sampling:
+    steps: 4
+    cfg: 1.0
+    sampler: "uni_pc"
+    scheduler: "simple"
+    denoise: 0.9
+    seed: 362934170124863
+
+  video:
+    width: 448
+    height: 448
+    length: 45
+    fps: 16
+
+outputs:
+  dir: "outputs"

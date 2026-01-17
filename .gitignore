@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+.pytest_cache/
+.mypy_cache/
+
+# Environments
+.venv/
+venv/
+ENV/
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Outputs / logs
+outputs/
+logs/
+*.log
+
+# Large model weights (DO NOT COMMIT)
+*.ckpt
+*.safetensors
+*.pt
+*.bin
+
+# OS
+.DS_Store
+Thumbs.db

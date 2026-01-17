@@ -1,0 +1,95 @@
+# ============================================================
+# Default configuration for Sketch + Prompt to Video Pipeline
+# Code-based reproduction of ComfyUI Wan VACE workflow
+# ============================================================
+
+experiment:
+  name: baseline_wan_vace_i2v
+  seed: 42
+  device: cuda
+  precision: fp16
+
+# ------------------------------------------------------------
+# Input specification
+# ------------------------------------------------------------
+input:
+  # These will later be replaced by sketch-based construction
+  control_video:
+    type: first_last_frame
+    first_frame: data/inputs/first_frame.png
+    last_frame: data/inputs/last_frame.png
+
+  control_masks:
+    type: first_last_mask
+    mode: binary
+
+  text_prompt:
+    positive: >
+      colored illustration of a small pink pig running happily on green grass
+      in a farm scene, behind the pig there is a simple countryside background,
+      soft shading, smooth motion, clean outlines, consistent colors
+    negative: >
+      no deformed limbs, no extra legs, no mutated face, no missing ears,
+      no color shift, no motion blur, no low quality, no flickering
+
+# ------------------------------------------------------------
+# Model configuration
+# ------------------------------------------------------------
+model:
+  framework: wan_vace
+
+  unet:
+    name: wan2.1_vace_1.3B_fp16.safetensors
+    path: models/wan/
+
+  vae:
+    name: wan_2.1_vae.safetensors
+    path: models/vae/
+
+  text_encoder:
+    name: umt5_xxl_fp16.safetensors
+    path: models/text_encoder/
+
+  lora:
+    enabled: true
+    weights:
+      - name: Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors
+        path: models/lora/
+        strength: 0.3
+
+# ------------------------------------------------------------
+# Video generation parameters
+# ------------------------------------------------------------
+video:
+  width: 448
+  height: 448
+  length: 45        # number of frames
+  fps: 12
+  output_format: mp4
+
+# ------------------------------------------------------------
+# Sampler / diffusion parameters
+# (cleaned & normalized from ComfyUI workflow)
+# ------------------------------------------------------------
+sampler:
+  steps: 20
+  cfg_scale: 1.0
+  sampler_type: dpmpp_2m
+  scheduler: sgm_uniform
+  denoise_strength: 0.9
+
+# ------------------------------------------------------------
+# Output paths
+# ------------------------------------------------------------
+output:
+  root: outputs/
+  save_frames: true
+  save_video: true
+  save_config_copy: true
+
+# ------------------------------------------------------------
+# Logging & reproducibility
+# ------------------------------------------------------------
+logging:
+  verbose: true
+  log_interval: 1
